@@ -28,14 +28,11 @@ class Meal {
       final ingredient = json['strIngredient$i'];
       final measure = json['strMeasure$i'];
 
-      if (ingredient != null &&
-          ingredient.toString().trim().isNotEmpty) {
+      if (ingredient != null && ingredient.toString().trim().isNotEmpty) {
         final name = ingredient.toString().trim();
         final amount = measure?.toString().trim() ?? '';
 
-        ingredients.add(
-          amount.isEmpty ? name : '$amount $name',
-        );
+        ingredients.add(amount.isEmpty ? name : '$amount $name');
       }
     }
 
@@ -50,4 +47,11 @@ class Meal {
       youtubeUrl: json['strYoutube'] ?? '',
     );
   }
+
+  // Convert a Meal into a Map so it can be saved as JSON (used by favorites).
+  Map<String, dynamic> toJson() => {
+        'idMeal': id,
+        'strMeal': name,
+        'strMealThumb': imageUrl,
+      };
 }
