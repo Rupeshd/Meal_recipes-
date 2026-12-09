@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
-// Shown when a request fails: readable message + Retry button.
 class ErrorView extends StatelessWidget {
   final VoidCallback onRetry;
   final String message;
@@ -35,7 +34,6 @@ class ErrorView extends StatelessWidget {
   }
 }
 
-// A centered icon + message, used for empty states.
 class MessageView extends StatelessWidget {
   final IconData icon;
   final String message;

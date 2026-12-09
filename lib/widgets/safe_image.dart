@@ -1,7 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
-// Image.network that shows a placeholder icon instead of crashing
-// when the URL is empty or the image cannot be loaded.
 class SafeImage extends StatelessWidget {
   final String url;
   final double? width;

@@ -1,17 +1,13 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
 import '../models/category.dart';
 import '../models/meal.dart';
 
-// Every network call of the app lives in this one class.
 class MealApi {
   static const String baseUrl = 'https://www.themealdb.com/api/json/v1/1';
 
-  // Shared helper: GET a path, check the status, return decoded JSON.
-  // Any failure (no internet, timeout, bad status, bad JSON) throws,
-  // and the screens catch it to show the error message + Retry button.
   Future<Map<String, dynamic>> _get(String path) async {
     final response = await http
         .get(Uri.parse('$baseUrl$path'))
@@ -22,8 +18,6 @@ class MealApi {
     return jsonDecode(response.body) as Map<String, dynamic>;
   }
 
-  // The API returns {"meals": null} when nothing is found.
-  // Turn that into an empty list instead of crashing.
   List<Meal> _parseMeals(Map<String, dynamic> data) {
     final list = data['meals'];
     if (list == null) return [];
@@ -57,7 +51,6 @@ class MealApi {
     return _parseMeals(data);
   }
 
-  // Bonus: one random meal.
   Future<Meal> fetchRandomMeal() async {
     final data = await _get('/random.php');
     final meals = _parseMeals(data);

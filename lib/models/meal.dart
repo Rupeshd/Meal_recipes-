@@ -1,4 +1,4 @@
-class Meal {
+﻿class Meal {
   final String id;
   final String name;
   final String imageUrl;
@@ -19,11 +19,9 @@ class Meal {
     this.youtubeUrl = '',
   });
 
-  // Convert JSON data into a Meal object.
   factory Meal.fromJson(Map<String, dynamic> json) {
     final List<String> ingredients = [];
 
-    // TheMealDB provides ingredients in 20 separate fields.
     for (int i = 1; i <= 20; i++) {
       final ingredient = json['strIngredient$i'];
       final measure = json['strMeasure$i'];
@@ -48,7 +46,6 @@ class Meal {
     );
   }
 
-  // Convert a Meal into a Map so it can be saved as JSON (used by favorites).
   Map<String, dynamic> toJson() => {
         'idMeal': id,
         'strMeal': name,

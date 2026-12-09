@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../app_config.dart';
 
@@ -28,7 +28,7 @@ void showAboutAppDialog(BuildContext context) {
           const Text('Dahal Ruepsh',
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
           const SizedBox(height: 4),
-          const Text('Student ID: 2024591016'), // TODO: your real student ID
+          const Text('Student ID: 2024591016'),
           const SizedBox(height: 4),
           const Text('Kyungsung University'),
           const SizedBox(height: 12),

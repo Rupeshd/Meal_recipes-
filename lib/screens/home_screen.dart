@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../app_config.dart';
 import '../models/category.dart';
@@ -11,9 +11,7 @@ import '../widgets/state_views.dart';
 import 'meal_detail_screen.dart';
 import 'meal_list_screen.dart';
 
-// Home tab: search bar, quick actions, your favorites and all categories.
 class HomeScreen extends StatefulWidget {
-  // Provided by main.dart so Home can switch to the other tabs.
   final VoidCallback onOpenSearch;
   final VoidCallback onOpenFavorites;
 
@@ -31,7 +29,6 @@ class _HomeScreenState extends State<HomeScreen> {
   final MealApi _api = MealApi();
   final FavoritesStorage _storage = FavoritesStorage();
 
-  // The three states of the screen: loading, error, or data.
   bool _loading = true;
   bool _error = false;
   List<Category> _categories = [];
@@ -42,7 +39,6 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     _load();
     _loadFavorites();
-    // Refresh the favorites row whenever a heart is toggled.
     FavoritesStorage.changes.addListener(_loadFavorites);
   }
 
@@ -89,7 +85,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // Bonus: open a random recipe.
   Future<void> _openRandom() async {
     try {
       final meal = await _api.fetchRandomMeal();
@@ -108,9 +103,7 @@ class _HomeScreenState extends State<HomeScreen> {
         themeModeNotifier.value == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
   }
 
-  // ---------- small building blocks ----------
 
-  // A fake search field. Tapping it opens the Search tab.
   Widget _buildSearchBar() {
     final scheme = Theme.of(context).colorScheme;
     return Padding(
@@ -139,7 +132,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // A scrollable row of round-icon buttons.
   Widget _buildQuickActions() {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
@@ -171,7 +163,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // Section title row: icon + title (+ optional "Show all").
   Widget _sectionHeader(IconData icon, String title, {VoidCallback? onShowAll}) {
     final scheme = Theme.of(context).colorScheme;
     return Padding(
@@ -200,7 +191,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // One recipe card in the horizontal favorites row.
   Widget _buildFavoriteTile(Meal meal) {
     final scheme = Theme.of(context).colorScheme;
     return SizedBox(
@@ -254,7 +244,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // One category card in the grid.
   Widget _buildCategoryCard(Category category) {
     final scheme = Theme.of(context).colorScheme;
     return Card(
@@ -276,7 +265,6 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         child: Column(
           children: [
-            // Soft colored area behind the category picture.
             Expanded(
               child: Container(
                 width: double.infinity,
@@ -301,7 +289,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // Everything above the category grid.
   Widget _buildTop() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -334,7 +321,6 @@ class _HomeScreenState extends State<HomeScreen> {
     if (_error) {
       return ErrorView(onRetry: _load);
     }
-    // One scrolling page: the top section, then the grid of categories.
     return RefreshIndicator(
       onRefresh: () => _load(silent: true),
       child: CustomScrollView(
@@ -369,7 +355,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-// A rounded button with an icon in a colored circle and a label below.
 class _QuickAction extends StatelessWidget {
   final IconData icon;
   final String label;

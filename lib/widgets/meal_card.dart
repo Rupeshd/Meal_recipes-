@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../models/meal.dart';
 import 'safe_image.dart';
 
-// One row: thumbnail + meal name. Used by the Meal list,
-// Search and Favorites screens so the design stays identical.
 class MealCard extends StatelessWidget {
   final Meal meal;
   final VoidCallback onTap;

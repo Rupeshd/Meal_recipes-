@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../models/meal.dart';
 import '../services/meal_api.dart';
@@ -6,7 +6,6 @@ import '../widgets/meal_card.dart';
 import '../widgets/state_views.dart';
 import 'meal_detail_screen.dart';
 
-// Shows the meals of one category as a list.
 class MealListScreen extends StatefulWidget {
   final String category;
 

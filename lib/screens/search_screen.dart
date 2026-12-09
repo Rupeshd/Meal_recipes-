@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../models/meal.dart';
 import '../services/meal_api.dart';
@@ -6,7 +6,6 @@ import '../widgets/meal_card.dart';
 import '../widgets/state_views.dart';
 import 'meal_detail_screen.dart';
 
-// Search tab: type a meal name, see the matches.
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
 
@@ -18,7 +17,7 @@ class _SearchScreenState extends State<SearchScreen> {
   final MealApi _api = MealApi();
   final TextEditingController _controller = TextEditingController();
 
-  bool _searched = false; // false until the first search
+  bool _searched = false;
   bool _loading = false;
   bool _error = false;
   String _lastQuery = '';
@@ -30,7 +29,6 @@ class _SearchScreenState extends State<SearchScreen> {
     super.dispose();
   }
 
-  // Called by the keyboard "search" key and the search icon.
   void _onSubmit() {
     final query = _controller.text.trim();
     if (query.isEmpty) return;

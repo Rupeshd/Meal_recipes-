@@ -1,4 +1,4 @@
-class Category {
+﻿class Category {
   final String id;
   final String name;
   final String imageUrl;
@@ -11,7 +11,6 @@ class Category {
     required this.description,
   });
 
-  // Convert JSON data into a Category object.
   factory Category.fromJson(Map<String, dynamic> json) {
     return Category(
       id: json['idCategory']?.toString() ?? '',

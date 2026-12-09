@@ -1,10 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../app_config.dart';
 
-// About dialog: your name, student ID and photo (like the Name Card app).
-// TODO: put your own photo in assets/profile.jpg, declare it in pubspec.yaml
-// and change the name / student ID below.
 void showAboutAppDialog(BuildContext context) {
   showDialog<void>(
     context: context,
@@ -19,7 +16,6 @@ void showAboutAppDialog(BuildContext context) {
               width: 96,
               height: 96,
               fit: BoxFit.cover,
-              // Shows an icon until your photo is added.
               errorBuilder: (context, error, stackTrace) => const SizedBox(
                 width: 96,
                 height: 96,
@@ -31,7 +27,7 @@ void showAboutAppDialog(BuildContext context) {
           const Text('Rupesh',
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
           const SizedBox(height: 4),
-          const Text('Student ID: 00000000'), // TODO: your real student ID
+          const Text('Student ID: 00000000'),
           const SizedBox(height: 4),
           const Text('Tongmyong University'),
           const SizedBox(height: 12),

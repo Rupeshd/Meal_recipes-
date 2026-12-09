@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../models/meal.dart';
 import '../services/favorites_storage.dart';
@@ -6,7 +6,6 @@ import '../widgets/meal_card.dart';
 import '../widgets/state_views.dart';
 import '../screens/meal_detail_screen.dart';
 
-// Favorites tab: meals saved on the device.
 class FavoritesScreen extends StatefulWidget {
   const FavoritesScreen({super.key});
 
@@ -24,7 +23,6 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   void initState() {
     super.initState();
     _load();
-    // Reload whenever a heart is toggled anywhere in the app.
     FavoritesStorage.changes.addListener(_load);
   }
 

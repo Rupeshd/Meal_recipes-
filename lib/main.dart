@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import 'app_config.dart';
 import 'screens/favorites_screen.dart';
@@ -12,13 +12,11 @@ void main() {
 class RecipeApp extends StatelessWidget {
   const RecipeApp({super.key});
 
-  // Build the same theme for light and dark mode from one seed color.
   ThemeData _buildTheme(Brightness brightness) {
     final scheme = ColorScheme.fromSeed(
       seedColor: seedColor,
       brightness: brightness,
     );
-    // Soft blue-grey background in light mode, default surface in dark mode.
     final background =
         brightness == Brightness.light ? const Color(0xFFF3F7F8) : scheme.surface;
 
@@ -47,7 +45,6 @@ class RecipeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Rebuild the whole app when the dark mode switch changes.
     return ValueListenableBuilder<ThemeMode>(
       valueListenable: themeModeNotifier,
       builder: (context, mode, _) {
@@ -64,7 +61,6 @@ class RecipeApp extends StatelessWidget {
   }
 }
 
-// Holds the bottom navigation bar and the three tabs.
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 
@@ -75,8 +71,6 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   int _index = 0;
 
-  // The Home screen gets two callbacks so its search bar and
-  // "Favorites" buttons can switch to the other tabs.
   late final List<Widget> _screens = [
     HomeScreen(
       onOpenSearch: () => setState(() => _index = 1),
@@ -89,10 +83,7 @@ class _MainShellState extends State<MainShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // IndexedStack keeps every tab alive, so switching tabs does not
-      // reload the data or lose what you typed in Search.
       body: IndexedStack(index: _index, children: _screens),
-      // A floating, rounded navigation bar.
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),

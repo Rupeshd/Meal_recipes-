@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 import '../models/meal.dart';
 import '../services/favorites_storage.dart';
@@ -6,8 +6,6 @@ import '../services/meal_api.dart';
 import '../widgets/safe_image.dart';
 import '../widgets/state_views.dart';
 
-// Full recipe. It receives a (possibly partial) Meal from the list,
-// then loads the complete data with lookup.php using the meal's id.
 class MealDetailScreen extends StatefulWidget {
   final Meal meal;
 
@@ -23,7 +21,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
 
   bool _loading = true;
   bool _error = false;
-  Meal? _meal; // the full meal, null until loaded
+  Meal? _meal;
   bool _isFavorite = false;
 
   @override
@@ -63,7 +61,6 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
     setState(() => _isFavorite = nowFavorite);
   }
 
-  // Section heading used for "Ingredients" and "Instructions".
   Widget _sectionTitle(String text) {
     return Padding(
       padding: const EdgeInsets.only(top: 24, bottom: 12),
@@ -77,7 +74,6 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
     );
   }
 
-  // Everything below the big picture: name, chips, ingredients, instructions.
   Widget _buildContent() {
     if (_loading) {
       return const Padding(
@@ -93,7 +89,6 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    // The API separates instruction paragraphs with line breaks.
     final steps = meal.instructions
         .split(RegExp(r'[\r\n]+'))
         .map((s) => s.trim())
@@ -174,8 +169,6 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          // Big picture on top that shrinks into the app bar when you scroll.
-          // It uses the image from the list, so it shows before the data loads.
           SliverAppBar(
             pinned: true,
             expandedHeight: 300,
@@ -196,7 +189,6 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                     _isFavorite ? Icons.favorite : Icons.favorite_border,
                     color: _isFavorite ? Colors.red : null,
                   ),
-                  // Disabled until the meal has loaded.
                   onPressed: _meal == null ? null : _toggleFavorite,
                 ),
               ),
