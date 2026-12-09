@@ -28,12 +28,12 @@ void showAboutAppDialog(BuildContext context) {
             ),
           ),
           const SizedBox(height: 12),
-          const Text('Rupesh',
+          const Text('Dahal Rupesh',
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
           const SizedBox(height: 4),
-          const Text('Student ID: 00000000'), // TODO: your real student ID
+          const Text('Student ID: 2024591016'), // TODO: your real student ID
           const SizedBox(height: 4),
-          const Text('Tongmyong University'),
+          const Text('Kyungsung University'),
           const SizedBox(height: 12),
           const Text(appName),
         ],
