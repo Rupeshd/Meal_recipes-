@@ -104,17 +104,25 @@ class _SearchScreenState extends State<SearchScreen> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
             child: TextField(
               controller: _controller,
               textInputAction: TextInputAction.search,
               onSubmitted: (_) => _onSubmit(),
               decoration: InputDecoration(
                 hintText: 'Search meals, e.g. chicken',
-                border: const OutlineInputBorder(),
+                filled: true,
+                fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                prefixIcon: const Icon(Icons.search),
                 suffixIcon: IconButton(
-                  icon: const Icon(Icons.search),
+                  tooltip: 'Search',
+                  icon: const Icon(Icons.arrow_forward),
                   onPressed: _onSubmit,
+                ),
+                contentPadding: const EdgeInsets.symmetric(vertical: 14),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(28),
+                  borderSide: BorderSide.none,
                 ),
               ),
             ),

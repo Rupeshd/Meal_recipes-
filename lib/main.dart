@@ -14,13 +14,35 @@ class RecipeApp extends StatelessWidget {
 
   // Build the same theme for light and dark mode from one seed color.
   ThemeData _buildTheme(Brightness brightness) {
+    final scheme = ColorScheme.fromSeed(
+      seedColor: seedColor,
+      brightness: brightness,
+    );
+    // Warm off-white background in light mode, default surface in dark mode.
+    final background =
+        brightness == Brightness.light ? const Color(0xFFFFF8F4) : scheme.surface;
+
     return ThemeData(
       useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: Colors.deepOrange, // change this to choose your own color
-        brightness: brightness,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: background,
+      appBarTheme: AppBarTheme(
+        centerTitle: true,
+        backgroundColor: background,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        titleTextStyle: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          color: scheme.onSurface,
+        ),
       ),
-      appBarTheme: const AppBarTheme(centerTitle: true),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: scheme.surface,
+        indicatorColor: scheme.primaryContainer,
+        height: 68,
+      ),
     );
   }
 
