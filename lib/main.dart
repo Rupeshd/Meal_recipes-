@@ -18,9 +18,9 @@ class RecipeApp extends StatelessWidget {
       seedColor: seedColor,
       brightness: brightness,
     );
-    // Warm off-white background in light mode, default surface in dark mode.
+    // Soft blue-grey background in light mode, default surface in dark mode.
     final background =
-        brightness == Brightness.light ? const Color(0xFFFFF8F4) : scheme.surface;
+        brightness == Brightness.light ? const Color(0xFFF3F7F8) : scheme.surface;
 
     return ThemeData(
       useMaterial3: true,
@@ -33,13 +33,12 @@ class RecipeApp extends StatelessWidget {
         elevation: 0,
         scrolledUnderElevation: 0,
         titleTextStyle: TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.w700,
+          fontSize: 22,
+          fontWeight: FontWeight.w800,
           color: scheme.onSurface,
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: scheme.surface,
         indicatorColor: scheme.primaryContainer,
         height: 68,
       ),
@@ -76,10 +75,15 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   int _index = 0;
 
-  final List<Widget> _screens = const [
-    HomeScreen(),
-    SearchScreen(),
-    FavoritesScreen(),
+  // The Home screen gets two callbacks so its search bar and
+  // "Favorites" buttons can switch to the other tabs.
+  late final List<Widget> _screens = [
+    HomeScreen(
+      onOpenSearch: () => setState(() => _index = 1),
+      onOpenFavorites: () => setState(() => _index = 2),
+    ),
+    const SearchScreen(),
+    const FavoritesScreen(),
   ];
 
   @override
@@ -88,14 +92,39 @@ class _MainShellState extends State<MainShell> {
       // IndexedStack keeps every tab alive, so switching tabs does not
       // reload the data or lose what you typed in Search.
       body: IndexedStack(index: _index, children: _screens),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
-          NavigationDestination(icon: Icon(Icons.favorite_border), selectedIcon: Icon(Icons.favorite), label: 'Favorites'),
-        ],
+      // A floating, rounded navigation bar.
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: Material(
+            elevation: 6,
+            color: Theme.of(context).colorScheme.surface,
+            borderRadius: BorderRadius.circular(32),
+            clipBehavior: Clip.antiAlias,
+            child: NavigationBar(
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              selectedIndex: _index,
+              onDestinationSelected: (i) => setState(() => _index = i),
+              destinations: const [
+                NavigationDestination(
+                  icon: Icon(Icons.home_outlined),
+                  selectedIcon: Icon(Icons.home),
+                  label: 'Home',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.search),
+                  label: 'Search',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.favorite_border),
+                  selectedIcon: Icon(Icons.favorite),
+                  label: 'Favorites',
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
