@@ -70,3 +70,7 @@ lib/
 
 - `http` for API calls
 - `shared_preferences` for saving favorites
+
+## Some Screenshot of the app 
+
+!(Screenshots/image (1).png)
