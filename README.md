@@ -76,5 +76,11 @@ lib/
   ![Home Page](Screenshots/home.png)
 
 ## meal list
-  ![meal](Scteenshots/list.png)
-  
+  ![meal list ](Screenshots/list.png)
+
+## meal recipe
+  ![meal recipe](Screenshots/meal.png)
+
+## favourite
+  ![favourite](Screenshots/favourite.png)
+
