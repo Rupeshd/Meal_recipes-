@@ -72,5 +72,9 @@ lib/
 - `shared_preferences` for saving favorites
 
 ## Some Screenshot of the app 
+## Home page
+  ![Home Page](Screenshots/home.png)
 
-![search](Screenshots/image(1).png)
+## meal list
+  ![meal](Scteenshots/list.png)
+  
